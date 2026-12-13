@@ -15,6 +15,9 @@ import {
   AlertTriangle, Plus, ChevronRight, Warehouse, Clock
 } from "lucide-react";
 
+// API configuration for local and production environments
+const API = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
 // =====================================================
 // LOGIN
 // =====================================================
@@ -34,7 +37,7 @@ function Login() {
     setLoading(true);
 
     try {
-      const response = await fetch("http://localhost:5000/auth/login", {
+      const response = await fetch(`${API}/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
@@ -475,43 +478,17 @@ function Dashboard() {
               </div>
 
               {[
-                [
-                  "INV-2026-001",
-                  "Sri Lakshmi Traders",
-                  "27 Nov 2026",
-                  "₹24,500",
-                  "Paid"
-                ],
-                [
-                  "INV-2026-002",
-                  "Venkateswara Stores",
-                  "26 Nov 2026",
-                  "₹18,750",
-                  "Pending"
-                ],
-                [
-                  "INV-2026-003",
-                  "Balaji Wholesale",
-                  "25 Nov 2026",
-                  "₹32,100",
-                  "Paid"
-                ],
-                [
-                  "INV-2026-004",
-                  "Sai Enterprises",
-                  "24 Nov 2026",
-                  "₹12,800",
-                  "Overdue"
-                ],
+                ["INV-2026-001", "Sri Lakshmi Traders", "27 Nov 2026", "₹24,500", "Paid"],
+                ["INV-2026-002", "Venkateswara Stores", "26 Nov 2026", "₹18,750", "Pending"],
+                ["INV-2026-003", "Balaji Wholesale", "25 Nov 2026", "₹32,100", "Paid"],
+                ["INV-2026-004", "Sai Enterprises", "24 Nov 2026", "₹12,800", "Overdue"],
               ].map((row, i) => (
                 <div className="transaction-row" key={i}>
                   {row.map((cell, j) => (
                     <span
                       key={j}
                       className={
-                        j === 4
-                          ? `status ${cell.toLowerCase()}`
-                          : ""
+                        j === 4 ? `status ${cell.toLowerCase()}` : ""
                       }
                     >
                       {cell}
@@ -622,36 +599,12 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<Login />} />
-
-      <Route
-        path="/dashboard"
-        element={<ProtectedDashboard />}
-      />
-
-      <Route
-        path="/customers"
-        element={<ProtectedCustomers />}
-      />
-
-      <Route
-        path="/products"
-        element={<ProtectedProducts />}
-      />
-
-      <Route
-        path="/challans"
-        element={<ProtectedChallans />}
-      />
-
-      <Route
-        path="/invoices"
-        element={<ProtectedInvoices />}
-      />
-
-      <Route
-        path="*"
-        element={<Navigate to="/" replace />}
-      />
+      <Route path="/dashboard" element={<ProtectedDashboard />} />
+      <Route path="/customers" element={<ProtectedCustomers />} />
+      <Route path="/products" element={<ProtectedProducts />} />
+      <Route path="/challans" element={<ProtectedChallans />} />
+      <Route path="/invoices" element={<ProtectedInvoices />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }

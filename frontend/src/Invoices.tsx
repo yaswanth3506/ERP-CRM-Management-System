@@ -14,14 +14,12 @@ import {
   CreditCard,
   Printer,
   Receipt,
-  Calendar,
   User,
-  Package,
   History,
 } from "lucide-react";
 import "./Invoices.css";
 
-const API = "http://localhost:5000";
+const API = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 type Customer = {
   id: number;
